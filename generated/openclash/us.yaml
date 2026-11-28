@@ -1,3 +1,10 @@
 # policy: 美国-自动
 payload:
   - "DOMAIN-SUFFIX,tktn.be"
+  - "DOMAIN-SUFFIX,stripe.com"
+  - "DOMAIN-SUFFIX,openrouter.ai"
+  - "DOMAIN-SUFFIX,museai.com"
+  - "DOMAIN-SUFFIX,muse.ai"
+  - "DOMAIN-SUFFIX,metaaivm.com"
+  - "DOMAIN-SUFFIX,hatch.club.com"
+  - "DOMAIN-SUFFIX,hatch.ecto1.ai.com"
