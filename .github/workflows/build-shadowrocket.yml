@@ -44,6 +44,32 @@ jobs:
             grep -Fxq 'payload:' "$file"
           done
 
+      - name: Verify an empty policy keeps its provider URL
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+
+          generator = Path("scripts/generate_shadowrocket.py").resolve()
+          with TemporaryDirectory() as directory:
+              fixture = Path(directory)
+              (fixture / "config").mkdir()
+              (fixture / "config/policy-map.json").write_text(json.dumps({
+                  "shadowrocket": {"Test": "Test"},
+                  "openclash": {
+                      "Test": {"policy": "Test", "file": "active.yaml"},
+                      "DIRECT": {"policy": "DIRECT", "file": "empty.yaml"},
+                  },
+              }), encoding="utf-8")
+              (fixture / "rules.list").write_text("DOMAIN,example.test,Test\n", encoding="utf-8")
+              subprocess.run([sys.executable, str(generator)], cwd=fixture, check=True)
+              empty = (fixture / "generated/openclash/empty.yaml").read_text(encoding="utf-8")
+              assert empty.splitlines() == ["# policy: DIRECT", "payload:", '  - ""']
+          PY
+
       - name: Commit generated files when changed
         run: |
           git add generated/shadowrocket.module

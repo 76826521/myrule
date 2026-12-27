@@ -189,6 +189,9 @@ def write_openclash(groups: dict[str, dict[str, object]]) -> None:
         rules = list(group["rules"])
         content = [f"# policy: {policy}", "payload:"]
         content.extend(f"  - {json.dumps(rule, ensure_ascii=False)}" for rule in rules)
+        if not rules:
+            # Mihomo skips empty entries, so an update can clear a cached provider.
+            content.append('  - ""')
         (OPENCLASH_OUTPUT / file_name).write_text(
             "\n".join(content) + "\n", encoding="utf-8", newline="\n"
         )
@@ -232,6 +235,12 @@ def main() -> None:
         raise SystemExit("rules.list contains no valid rules")
     if not openclash_groups:
         raise SystemExit("rules.list produced no OpenClash provider rules")
+
+    # Keep mapped provider URLs available when their last rule is removed.
+    for settings in openclash_map.values():
+        openclash_groups.setdefault(
+            settings["file"], {"policy": settings["policy"], "rules": []}
+        )
 
     write_shadowrocket(shadowrocket_rules)
     write_openclash(openclash_groups)
