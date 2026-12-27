@@ -1,0 +1,5 @@
+# policy: DIRECT
+payload:
+  - "DOMAIN-SUFFIX,76826521g.top"
+  - "DOMAIN-SUFFIX,tailscale.com"
+  - "DOMAIN-SUFFIX,cloudflare.com"

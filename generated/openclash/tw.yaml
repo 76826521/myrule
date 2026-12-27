@@ -1,0 +1,3 @@
+# policy: 台湾-自动
+payload:
+  - "DOMAIN-SUFFIX,appsflyersdk.com"
