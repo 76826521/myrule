@@ -1,7 +1,8 @@
 {
   "shadowrocket": {
     "日本节点": "🇯🇵 日本节点",
-    "美国节点": "🇺🇸 美国节点"
+    "美国节点": "🇺🇸 美国节点",
+    "台湾节点": "🇹🇼 台湾节点"
   },
   "openclash": {
     "日本节点": {
@@ -11,6 +12,14 @@
     "美国节点": {
       "policy": "美国-自动",
       "file": "us.yaml"
+    },
+    "台湾节点": {
+      "policy": "台湾-自动",
+      "file": "tw.yaml"
+    },
+    "DIRECT": {
+      "policy": "DIRECT",
+      "file": "direct.yaml"
     }
   }
 }
