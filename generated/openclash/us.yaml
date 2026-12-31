@@ -3,6 +3,8 @@ payload:
   - "DOMAIN-SUFFIX,stripe.com"
   - "DOMAIN-SUFFIX,openrouter.ai"
   - "DOMAIN-KEYWORD,tktn.be"
+  - "DOMAIN-SUFFIX,tktn.at"
+  - "DOMAIN-SUFFIX,vm.talkatone.com"
   - "DOMAIN-SUFFIX,museai.com"
   - "DOMAIN-SUFFIX,muse.ai"
   - "DOMAIN-SUFFIX,metaaivm.com"
