@@ -1,0 +1,3 @@
+# policy: 香港-自动
+payload:
+  - "DOMAIN-SUFFIX,javdb.com"
